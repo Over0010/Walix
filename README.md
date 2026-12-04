@@ -1,4 +1,5 @@
-# <KernelName>
+
+# Walix
 
 A 64-bit x86_64 operating system kernel written from scratch in C and assembly, booted with the [Limine](https://github.com/Limine-Bootloader/Limine) bootloader and tested in QEMU.
 
