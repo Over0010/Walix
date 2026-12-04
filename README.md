@@ -47,7 +47,7 @@ Built as my **PFE (Projet de Fin d'Études)** , December 2026 – June 2027.
 
 ```sh
 # Clone the repository
-git clone https://github.com/Over0010/kernel_project.git
+git clone https://github.com/Over0010/Walix.git
 cd kernel_project/
 
 # Build the kernel and bootable image
