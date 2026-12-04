@@ -103,8 +103,9 @@ Planned layout (files are added as each phase is completed):
 
 ## Author
 
-**Mohamed Walid Idrissi** aka Over
+**Mohamed Walid Idrissi** aka Over0010
 
 
 ## License
 
+This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
