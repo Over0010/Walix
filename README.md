@@ -3,7 +3,7 @@
 
 A 64-bit x86_64 operating system kernel written from scratch in C and assembly, booted with the [Limine](https://github.com/Limine-Bootloader/Limine) bootloader and tested in QEMU.
 
-Built as my **PFE (Projet de Fin d'Études)** for the **BTS Systèmes et Réseaux Informatiques (SRI)**, December 2026 – June 2027.
+Built as my **PFE (Projet de Fin d'Études)** , December 2026 – June 2027.
 
 > **Status: work in progress.** The roadmap below shows what is done and what is planned. Features marked unchecked are not implemented yet.
 
@@ -103,8 +103,8 @@ Planned layout (files are added as each phase is completed):
 
 ## Author
 
-**Mohamed Walid Idrissi**, BTS SRI student.
+**Mohamed Walid Idrissi** aka Over
+
 
 ## License
 
-Add a license before publishing (for example MIT) and state it here.
