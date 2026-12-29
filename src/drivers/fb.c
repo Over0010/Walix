@@ -84,3 +84,11 @@ void fb_write_char(char c) {
 
     }
 }
+
+void fb_print(const char *str) {
+    size_t i = 0;
+    while (str[i] != '\0') {
+        fb_write_char(str[i]);
+        i++;
+    }
+}

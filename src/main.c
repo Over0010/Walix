@@ -70,8 +70,8 @@ void _start(void) {
 
     fb_init(fb);
     fb_clear(0x00000000);          // Clear screen to black
-    fb_draw_glyph('K', 100, 100);  // Draw 'K' at pixel (100, 100)
-    
+    fb_draw_glyph('K', 100, 100);// Draw 'K' at pixel (100, 100)
+    fb_print("hello world!! \n");    
 
     if (serial_init()) {
       serial_print("COM1 initialized successfully!\n");
