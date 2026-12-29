@@ -16,12 +16,14 @@ OBJS := $(SRCS:.c=.o)
 
 all: kernel.iso
 
-src/%.c: src/%.o
+src/%.o: src/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-
-kernel.elf: $(OBJS) linker.ld
-	$(LD) $(LDFLAGS) $(OBJS) -o kernel.elf
+kernel.elf: src/main.c src/drivers/fb.c src/serial.c linker.ld
+	$(CC) $(CFLAGS) -c src/main.c -o src/main.o
+	$(CC) $(CFLAGS) -c src/drivers/fb.c -o src/drivers/fb.o
+	$(CC) $(CFLAGS) -c src/serial.c -o src/serial.o
+	$(LD) $(LDFLAGS) src/main.o src/drivers/fb.o src/serial.o -o kernel.elf
 
 kernel.iso: kernel.elf limine.conf
 	rm -rf iso_root
@@ -45,6 +47,6 @@ debug: kernel.iso
 	qemu-system-x86_64 -cdrom kernel.iso -serial stdio -m 256M -s -S
 
 clean:
-	rm -rf src/*.o kernel.elf kernel.iso iso_root
+	rm -rf src/*.o src/drivers/*.o kernel.elf kernel.iso iso_root
 
 .PHONY: all run debug clean

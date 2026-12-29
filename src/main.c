@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include "limine.h"
 #include "serial.h"
-
+#include "drivers/fb.h"
 // Pin Limine base revision to 2
 __attribute__((used, section(".requests")))
 static volatile LIMINE_BASE_REVISION(2);
@@ -68,12 +68,10 @@ void _start(void) {
     struct limine_framebuffer *fb = framebuffer_request.response->framebuffers[0];
     volatile uint32_t *fb_ptr = fb->address;
 
-    // Draw a 200x200 cyan square at (50, 50) using pitch (in bytes)
-    for (size_t y = 50; y < 250; y++) {
-        for (size_t x = 50; x < 250; x++) {
-            fb_ptr[y * (fb->pitch / 4) + x] = 0x0000FFFF;
-        }
-    }
+    fb_init(fb);
+    fb_clear(0x00000000);          // Clear screen to black
+    fb_draw_glyph('K', 100, 100);  // Draw 'K' at pixel (100, 100)
+    
 
     if (serial_init()) {
       serial_print("COM1 initialized successfully!\n");
