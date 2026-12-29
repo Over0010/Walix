@@ -10,6 +10,8 @@ static uint32_t bg_color =  0x00000000;
 
 
 static struct limine_framebuffer *framebuffer = NULL;
+static uint32_t cursor_x = 0;
+static uint32_t cursor_y = 0;
 
 void fb_init(struct limine_framebuffer *fb) {
     framebuffer = fb;
@@ -53,5 +55,32 @@ void fb_draw_glyph(char c, uint32_t x, uint32_t y) {
         uint8_t bit = (glyph[cy] >> (7 - cx)) & 1;
         fb_put_pixel(x+cx , y+cy , bit ? fg_color : bg_color);
       }
+    }
+}
+
+void fb_write_char(char c) {
+    
+    if (framebuffer == NULL){
+      return;
+    }
+    
+    if( c == '\n'){
+
+      cursor_x = 0;
+      cursor_y += FONT_HEIGHT; //move down to
+
+    }else{
+
+      fb_draw_glyph(c, cursor_x, cursor_y);
+      cursor_x += FONT_WIDTH;
+
+    }
+
+    if ( cursor_x + FONT_WIDTH > framebuffer->width){
+
+      cursor_x = 0;
+      cursor_y += FONT_HEIGHT; //move down
+
+
     }
 }
