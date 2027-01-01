@@ -103,7 +103,7 @@ Planned layout (files are added as each phase is completed):
 
 ## Author
 
-**Mohamed Walid Idrissi** aka Over0010
+Over0010
 
 
 ## License
